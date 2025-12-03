@@ -2,6 +2,7 @@
 #include <iostream>
 
 #include "Map.hpp"
+#include "handle_input.cpp"
 
 #pragma once
 
@@ -24,9 +25,6 @@ class Settings{
         void set_blend(double blnd);
         void set_image_name(std::string img_name);
 
-
-        template<typename T>
-        T handle_input(T var, T default_value, std::string output);
     public:
 
         Settings();

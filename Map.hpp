@@ -34,7 +34,4 @@ class Map{
         /*std::vector<int> operator[](int i){
             return heights[i];
         }*/
-
-
-
 };

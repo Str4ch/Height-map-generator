@@ -1,12 +1,6 @@
-#include <iostream>
-#include <cmath>
-#include <iomanip>
-#include <random>
-#include <fstream>
-
 #include "Settings.hpp"
 #include "Map.hpp"
- 
+#include "Generator.hpp"
 
 int main()
 {
@@ -18,12 +12,16 @@ int main()
     settings.set_standart_deviation();
     settings.set_blend();
     settings.set_image_name();
-    //settings.set_init_generation_mode();
 
 
     Map* map = settings.return_map();
 
-    int initial_map_height = 100;
+    Generator generator(map);
+    generator.generator_loop();
+    delete map;
+    return 0;
+
+    /*int initial_map_height = 100;
     std::cout<<"Enter initial map height(128) by default): ";
     std::cin>>initial_map_height;
 
@@ -58,4 +56,5 @@ int main()
         map->apply_grf(repetitions);
         map->generate_image();
     }
+    */
 }
