@@ -5,13 +5,7 @@
 int main()
 {
     Settings settings;
-
-    settings.set_map_size();
-    settings.set_height_range();
-    settings.set_seed();
-    settings.set_standart_deviation();
-    settings.set_blend();
-    settings.set_image_name();
+    settings.set_map();
 
 
     Map* map = settings.return_map();

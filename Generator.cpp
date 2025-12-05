@@ -18,7 +18,7 @@ void Generator::generator_loop()
     while (true)
     {
         std::cout<<std::flush;
-        option = mg::handle_input(option, -1, option_select);
+        mg::handle_input(option, -1, option_select);
         switch (option)
         {
             case 0:
@@ -67,20 +67,23 @@ void Generator::convert_image(){
 }
 
 void Generator::make_plain_field(){
-    int field_height = mg::handle_input(field_height, 128, "Enter field map height(128 by default)");
+    int field_height;
+    mg::handle_input(field_height, 128, "Enter field map height(128 by default)");
     map->make_plain_field(field_height);
 }
 void Generator::add_island(){
-    int x = mg::handle_input(x, 0, "Enter island's position x");
-    int y = mg::handle_input(y, 0, "Enter island's position y");
-    int w = mg::handle_input(w, 1, "Enter island's width");
-    int l = mg::handle_input(l, 1, "Enter island's length");
-    int h = mg::handle_input(h, 0, "Enter island's height");
+    int x, y, w, l, h;
+    mg::handle_input(x, 0, "Enter island's position x");
+    mg::handle_input(y, 0, "Enter island's position y");
+    mg::handle_input(w, 1, "Enter island's width");
+    mg::handle_input(l, 1, "Enter island's length");
+    mg::handle_input(h, 0, "Enter island's height");
     map->add_island(x, y, w, l, h);
 }
 
 void Generator::apply_grf(){
-    int repetitions = mg::handle_input(repetitions, 0, "Enter the number of repetitions of the algorithm");
+    int repetitions;
+    mg::handle_input(repetitions, 0, "Enter the number of repetitions of the algorithm");
     map->apply_grf(repetitions);
 }
 
